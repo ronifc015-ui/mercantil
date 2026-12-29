@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercadinho Almeida | Monte Castelo — Campina Grande - PB</title>
+  <meta name="description" content="Mercadinho Almeida — Hortifrúti fresco, mercearia, frios, bebidas e limpeza no bairro Monte Castelo, Campina Grande - PB." />
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              DEFAULT: '#F8FAF8',
+              card: '#FFFFFF',
+              border: '#E2EAE2',
+              soft: '#EEF3EE',
+            },
+            forest: {
+              DEFAULT: '#14532D',
+              deep: '#0E3B20',
+              muted: '#4A5D50',
+            },
+            fresh: {
+              DEFAULT: '#16A34A',
+              dark: '#15803D',
+              soft: 'rgba(22, 163, 74, 0.12)',
+            },
+            harvest: {
+              DEFAULT: '#D97706',
+              dark: '#B45309',
+              soft: 'rgba(217, 119, 6, 0.12)',
+            }
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 20px 45px -20px rgba(20, 83, 45, 0.12)',
+            forestGlow: '0 26px 56px -18px rgba(20, 83, 45, 0.35)',
+            freshGlow: '0 14px 28px -10px rgba(22, 163, 74, 0.40)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAF8;
+      color: #14532D;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Outfit', system-ui, sans-serif;
+    }
+
+    .hero-bg {
+      background-color: #F8FAF8;
+      background-image:
+        radial-gradient(circle at 86% 18%, rgba(22, 163, 74, 0.10) 0%, transparent 44%),
+        radial-gradient(circle at 12% 82%, rgba(217, 119, 6, 0.10) 0%, transparent 42%);
+    }
+
+    .card-hover {
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(22, 163, 74, 0.55);
+      box-shadow: 0 24px 44px -20px rgba(20, 83, 45, 0.16);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-fresh selection:text-white">
+
+  <!-- ==================== 1. HEADER FIXO COM GLASSMORPHISM ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-cream/85 backdrop-blur-md border-b border-cream-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <!-- Logotipo / Emblema MA em SVG (folha + cesta) -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-forest flex items-center justify-center border border-fresh/50 shadow-sm group-hover:scale-105 transition-transform duration-300">
+          <svg class="w-8 h-8" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path d="M22 6C26 6 29 9 29 12C25 12 22 10 22 6Z" fill="#4ADE80" />
+            <path d="M12 16H32L29.5 31C29.2 32.7 27.7 34 26 34H18C16.3 34 14.8 32.7 14.5 31L12 16Z" stroke="#F8FAF8" stroke-width="1.8" stroke-linejoin="round" />
+            <text x="22" y="28.5" text-anchor="middle" fill="#F8FAF8" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" letter-spacing="0.5">MA</text>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-display text-xl sm:text-2xl font-bold tracking-tight text-forest leading-none">
+            Mercadinho Almeida
+          </span>
+          <span class="block text-[10px] tracking-[0.2em] text-forest-muted uppercase mt-0.5 font-semibold">
+            Monte Castelo • Campina Grande - PB
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-forest-muted">
+        <a href="#produtos" class="hover:text-fresh transition-colors">Ofertas &amp; Produtos</a>
+        <a href="#sobre" class="hover:text-fresh transition-colors">Sobre</a>
+        <a href="#localizacao" class="hover:text-fresh transition-colors">Localização</a>
+      </nav>
+
+      <!-- CTA + Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <button onclick="openOrderModal('Cesta Hortifrúti Fresca')" class="hidden sm:inline-flex items-center gap-2 bg-harvest hover:bg-harvest-dark text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition shadow-soft cursor-pointer">
+          <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+          Fazer Pedido
+        </button>
+        <button id="mobileMenuBtn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl border border-cream-border bg-white text-forest hover:border-fresh transition cursor-pointer">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-cream-border px-6 py-5 space-y-2 text-sm shadow-soft">
+      <a href="#produtos" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-forest hover:bg-fresh-soft hover:text-fresh transition">Ofertas &amp; Produtos</a>
+      <a href="#sobre" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-forest hover:bg-fresh-soft hover:text-fresh transition">Sobre</a>
+      <a href="#localizacao" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-forest hover:bg-fresh-soft hover:text-fresh transition">Localização</a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="js-wa-direct mt-2 block text-center py-3 px-4 rounded-full bg-fresh text-white font-semibold">
+        WhatsApp (83) 99123-4567
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="inicio" class="hero-bg pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-cream-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Coluna Principal -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-cream-border text-fresh text-xs font-bold tracking-[0.14em] uppercase shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-harvest"></span>
+            Produtos Frescos • Monte Castelo
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold leading-[1.08] tracking-tight text-forest">
+            Frescor diário e <span class="text-fresh">praticidade</span> para a sua casa.
+          </h1>
+
+          <p class="text-forest-muted text-base sm:text-lg max-w-xl leading-relaxed">
+            Hortifrúti selecionado, mercearia completa, frios, bebidas geladas e limpeza com atendimento próximo no coração do bairro Monte Castelo, no <strong class="text-forest font-semibold">Mercadinho Almeida</strong>.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#produtos" class="bg-forest hover:bg-forest-deep text-white font-semibold px-7 py-4 rounded-full transition shadow-forestGlow">
+              Ver Ofertas &amp; Produtos
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="js-wa-direct px-7 py-4 rounded-full border border-fresh/40 bg-white hover:border-fresh text-forest font-semibold transition flex items-center gap-2.5 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-fresh"></span>
+              Pedir pelo WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Card Institucional Limpo (Apenas Endereço, CNPJ e WhatsApp) -->
+        <div class="lg:col-span-5">
+          <div class="bg-forest text-cream rounded-[2rem] p-7 sm:p-9 shadow-forestGlow relative overflow-hidden">
+            <div class="absolute -top-20 -right-16 w-52 h-52 bg-fresh/25 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-44 h-44 bg-harvest/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col items-center text-center border border-white/15 rounded-2xl p-6 sm:p-7 bg-white/5">
+              <div class="w-16 h-16 rounded-2xl bg-forest-deep border border-fresh/50 flex items-center justify-center mb-4">
+                <svg class="w-11 h-11" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                  <path d="M22 6C26 6 29 9 29 12C25 12 22 10 22 6Z" fill="#4ADE80" />
+                  <path d="M12 16H32L29.5 31C29.2 32.7 27.7 34 26 34H18C16.3 34 14.8 32.7 14.5 31L12 16Z" stroke="#F8FAF8" stroke-width="1.8" stroke-linejoin="round" />
+                  <text x="22" y="28.5" text-anchor="middle" fill="#F8FAF8" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" letter-spacing="0.5">MA</text>
+                </svg>
+              </div>
+
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Mercadinho Almeida</h2>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-green-300 mt-1">Monte Castelo • Campina Grande - PB</p>
+
+              <div class="w-full h-px bg-white/15 my-5"></div>
+
+              <div class="w-full space-y-3 text-left text-sm">
+                <div class="flex justify-between gap-3">
+                  <span class="text-green-100/75 shrink-0">Endereço</span>
+                  <span class="text-white font-semibold text-right text-xs leading-snug">Rua São Luiz, Monte Castelo<br />Campina Grande - PB, CEP 58407-080</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-green-100/75">WhatsApp</span>
+                  <span class="text-amber-300 font-bold">(83) 99123-4567</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-green-100/75">CNPJ</span>
+                  <span class="text-white font-mono text-xs sm:text-sm font-semibold">22.599.687/0001-66</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-4 flex items-center justify-end px-1">
+              <button onclick="openOrderModal('Cesta Hortifrúti Fresca')" class="text-xs text-amber-300 hover:text-white font-semibold transition cursor-pointer">
+                Fazer pedido agora &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. POR QUE ESCOLHER O ALMEIDA (4 PILARES) ==================== -->
+  <section id="sobre" class="py-20 lg:py-24 bg-white border-b border-cream-border scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-fresh">Nosso Jeito de Atender</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-forest mt-2">
+          Por que escolher o Almeida
+        </h2>
+        <p class="text-forest-muted text-sm sm:text-base mt-3 leading-relaxed">
+          Qualidade selecionada todos os dias para abastecer sua família com economia e confiança.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal p-6 rounded-2xl bg-cream border border-cream-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-fresh-soft text-fresh flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c4.5 2 7 6.5 7 11a7 7 0 11-14 0c0-4.5 2.5-9 7-11z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-forest">Frescor Diário</h3>
+          <p class="text-sm text-forest-muted mt-2 leading-relaxed">
+            Frutas, verduras, pães e frios sempre novinhos para levar mais sabor à sua mesa.
+          </p>
+        </div>
+
+        <div class="reveal p-6 rounded-2xl bg-cream border border-cream-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-harvest-soft text-harvest flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a2 2 0 011.414.586l7 7a2 2 0 010 2.828l-5 5a2 2 0 01-2.828 0l-7-7A2 2 0 014 10V5a2 2 0 012-2z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-forest">Preço Justo</h3>
+          <p class="text-sm text-forest-muted mt-2 leading-relaxed">
+            Ofertas pensadas para o dia a dia, garantindo economia real nas compras da semana.
+          </p>
+        </div>
+
+        <div class="reveal p-6 rounded-2xl bg-cream border border-cream-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-fresh-soft text-fresh flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-forest">Atendimento de Vizinhança</h3>
+          <p class="text-sm text-forest-muted mt-2 leading-relaxed">
+            Atenção de quem conhece o bairro, com agilidade tanto na loja quanto pelo WhatsApp.
+          </p>
+        </div>
+
+        <div class="reveal p-6 rounded-2xl bg-cream border border-cream-border card-hover">
+          <div class="w-11 h-11 rounded-xl bg-harvest-soft text-harvest flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-forest">Variedade Completa</h3>
+          <p class="text-sm text-forest-muted mt-2 leading-relaxed">
+            Tudo em um só lugar: hortifrúti, mercearia, laticínios, bebidas e limpeza para sua casa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CATÁLOGO FILTRÁVEL EM TEMPO REAL ==================== -->
+  <section id="produtos" class="py-20 lg:py-24 border-b border-cream-border bg-cream-soft/75 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-fresh">Vitrine do Bairro</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-forest mt-2">
+          Ofertas &amp; Produtos
+        </h2>
+        <p class="text-forest-muted text-sm sm:text-base mt-3">
+          Filtre por seção e clique em qualquer item ou kit para gerar seu protocolo <span class="font-mono font-semibold text-forest">MA-XXXX</span> e enviar pelo WhatsApp.
+        </p>
+
+        <!-- Abas de Filtro -->
+        <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-white border border-cream-border shadow-sm">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest text-white transition cursor-pointer">
+            Todos
+          </button>
+          <button data-filter="hortifruti" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-forest-muted hover:text-fresh transition cursor-pointer">
+            Hortifrúti
+          </button>
+          <button data-filter="mercearia" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-forest-muted hover:text-fresh transition cursor-pointer">
+            Mercearia
+          </button>
+          <button data-filter="frios" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-forest-muted hover:text-fresh transition cursor-pointer">
+            Frios &amp; Laticínios
+          </button>
+          <button data-filter="bebidas" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-forest-muted hover:text-fresh transition cursor-pointer">
+            Bebidas &amp; Limpeza
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de 8 Produtos -->
+      <div id="catalogGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Card 1 -->
+        <article data-category="hortifruti" onclick="openOrderModal('Cesta Hortifrúti Fresca')" class="catalog-card reveal bg-white border border-fresh/45 rounded-2xl p-6 flex flex-col justify-between card-hover relative shadow-sm cursor-pointer">
+          <span class="absolute -top-3 right-4 bg-fresh text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Destaque
+          </span>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-fresh font-bold">Hortifrúti</span>
+            <h3 class="font-display text-xl font-bold text-forest mt-2">Cesta Hortifrúti Fresca</h3>
+            <p class="text-sm text-forest-muted mt-2 leading-relaxed">
+              Tomate, cebola, batata, cenoura, alface e cheiro-verde selecionados na hora.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-cream-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-fresh-soft text-fresh font-bold text-xs">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-category="mercearia" onclick="openOrderModal('Kit Café da Manhã')" class="catalog-card reveal bg-white border border-harvest/45 rounded-2xl p-6 flex flex-col justify-between card-hover relative shadow-sm cursor-pointer">
+          <span class="absolute -top-3 right-4 bg-harvest text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Mais Pedido
+          </span>
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-harvest font-bold">Mercearia</span>
+            <h3 class="font-display text-xl font-bold text-forest mt-2">Kit Café da Manhã</h3>
+            <p class="text-sm text-forest-muted mt-2 leading-relaxed">
+              Café torrado, cuscuz, açúcar, leite integral e biscoitos para começar bem o dia.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-cream-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-harvest-soft text-harvest font-bold text-xs">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-category="mercearia" onclick="openOrderModal('Arroz e Feijão Premium')" class="catalog-card reveal bg-white border border-cream-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-fresh font-bold">Mercearia</span>
+            <h3 class="font-display text-xl font-bold text-forest mt-2">Arroz e Feijão Premium</h3>
+            <p class="text-sm text-forest-muted mt-2 leading-relaxed">
+              Grãos selecionados de excelente rendimento e sabor caseiro para o almoço da família.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-cream-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-cream hover:bg-fresh-soft text-forest font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-category="frios" onclick="openOrderModal('Queijo Coalho & Manteiga')" class="catalog-card reveal bg-white border border-cream-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-fresh font-bold">Frios &amp; Laticínios</span>
+            <h3 class="font-display text-xl font-bold text-forest mt-2">Queijo Coalho &amp; Manteiga</h3>
+            <p class="text-sm text-forest-muted mt-2 leading-relaxed">
+              Queijo coalho fresquinho da região acompanhado de manteiga da terra ou tradicional.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-cream-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-cream hover:bg-fresh-soft text-forest font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-category="bebidas" onclick="openOrderModal('Pacote Bebidas Geladas')" class="catalog-card reveal bg-white border border-cream-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-fresh font-bold">Bebidas &amp; Limpeza</span>
+            <h3 class="font-display text-xl font-bold text-forest mt-2">Pacote Bebidas Geladas</h3>
+            <p class="text-sm text-forest-muted mt-2 leading-relaxed">
+              Água mineral, refrigerantes, sucos naturais e energéticos prontos para o consumo.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-cream-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-cream hover:bg-fresh-soft text-forest font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-category="bebidas" onclick="openOrderModal('Kit Limpeza da Casa')" class="catalog-card reveal bg-white border border-cream-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-fresh font-bold">Bebidas &amp; Limpeza</span>
+            <h3 class="font-display text-xl font-bold text-forest mt-2">Kit Limpeza da Casa</h3>
+            <p class="text-sm text-forest-muted mt-2 leading-relaxed">
+              Detergente, sabão em pó, desinfetante perfumado, água sanitária e esponjas.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-cream-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-cream hover:bg-fresh-soft text-forest font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article data-category="hortifruti" onclick="openOrderModal('Frutas Selecionadas da Estação')" class="catalog-card reveal bg-white border border-cream-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-fresh font-bold">Hortifrúti</span>
+            <h3 class="font-display text-xl font-bold text-forest mt-2">Frutas Selecionadas da Estação</h3>
+            <p class="text-sm text-forest-muted mt-2 leading-relaxed">
+              Banana, maçã, laranja, mamão e melão no ponto ideal para sucos e lanches.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-cream-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-cream hover:bg-fresh-soft text-forest font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article data-category="frios" onclick="openOrderModal('Pães e Bolos Fresquinhos')" class="catalog-card reveal bg-white border border-cream-border rounded-2xl p-6 flex flex-col justify-between card-hover shadow-sm cursor-pointer">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-fresh font-bold">Frios &amp; Laticínios</span>
+            <h3 class="font-display text-xl font-bold text-forest mt-2">Pães e Bolos Fresquinhos</h3>
+            <p class="text-sm text-forest-muted mt-2 leading-relaxed">
+              Pão francês quentinho, pão de forma macio e bolos caseiros ideais para o café.
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-cream-border">
+            <span class="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-cream hover:bg-fresh-soft text-forest font-bold text-xs transition">
+              Fazer Pedido &rarr;
+            </span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. LOCALIZAÇÃO E CONTATO ==================== -->
+  <section id="localizacao" class="py-20 lg:py-24 bg-white border-b border-cream-border scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+        <div class="lg:col-span-6 space-y-5 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-fresh">Localização &amp; Contato</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-forest leading-tight">
+            Visite o Mercadinho Almeida
+          </h2>
+          <p class="text-forest-muted text-sm sm:text-base leading-relaxed">
+            Faça seu pedido pelo WhatsApp para retirar ou receber no bairro, ou trace sua rota diretamente no Google Maps.
+          </p>
+
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a id="mapsLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-forest hover:bg-forest-deep text-white font-semibold px-6 py-3.5 rounded-full transition shadow-soft">
+              <span>Ver no Google Maps</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-7" />
+              </svg>
+            </a>
+            <button onclick="openOrderModal('Cesta Hortifrúti Fresca')" class="px-6 py-3.5 rounded-full border border-harvest bg-harvest-soft hover:bg-harvest text-harvest hover:text-white font-semibold transition cursor-pointer">
+              Fazer Pedido
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid sm:grid-cols-3 gap-4 reveal">
+          <div class="p-6 rounded-2xl bg-cream border border-cream-border">
+            <p class="text-xs uppercase tracking-wider text-fresh font-bold">Endereço</p>
+            <p class="font-display text-base font-bold text-forest mt-1.5 leading-snug">Rua São Luiz, Monte Castelo</p>
+            <p class="text-xs text-forest-muted mt-1">Campina Grande - PB, CEP 58407-080</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-cream border border-cream-border">
+            <p class="text-xs uppercase tracking-wider text-fresh font-bold">WhatsApp</p>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="js-wa-direct font-display text-lg font-bold text-fresh-dark hover:underline mt-1.5 block">
+              (83) 99123-4567
+            </a>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-cream border border-cream-border">
+            <p class="text-xs uppercase tracking-wider text-fresh font-bold">CNPJ</p>
+            <p class="font-mono text-xs sm:text-sm font-bold text-forest mt-2">22.599.687/0001-66</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. RODAPÉ CORPORATIVO LIMPO ==================== -->
+  <footer class="bg-forest text-green-100/80 py-10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-6 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-forest-deep border border-fresh/50 flex items-center justify-center">
+            <svg class="w-7 h-7" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M22 6C26 6 29 9 29 12C25 12 22 10 22 6Z" fill="#4ADE80" />
+              <path d="M12 16H32L29.5 31C29.2 32.7 27.7 34 26 34H18C16.3 34 14.8 32.7 14.5 31L12 16Z" stroke="#F8FAF8" stroke-width="1.8" stroke-linejoin="round" />
+              <text x="22" y="28.5" text-anchor="middle" fill="#F8FAF8" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" letter-spacing="0.5">MA</text>
+            </svg>
+          </div>
+          <span class="font-display text-lg font-bold text-white tracking-tight">Mercadinho Almeida</span>
+        </div>
+        <div class="flex flex-wrap gap-6 font-semibold text-white">
+          <a href="#produtos" class="hover:text-amber-300 transition">Ofertas &amp; Produtos</a>
+          <a href="#sobre" class="hover:text-amber-300 transition">Sobre</a>
+          <a href="#localizacao" class="hover:text-amber-300 transition">Localização</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-3">
+        <p class="text-green-50/90">
+          <strong class="text-white">Mercadinho Almeida LTDA</strong> • CNPJ: 22.599.687/0001-66 • Rua São Luiz, Monte Castelo, Campina Grande - PB, CEP 58407-080 • WhatsApp: (83) 99123-4567
+        </p>
+        <p class="text-green-200/70">
+          &copy; <span id="currentYear"></span> Mercadinho Almeida. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 7. MODAL INTERATIVO DE PEDIDO ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest/70 backdrop-blur-sm p-4">
+    <div class="bg-white border border-cream-border rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button onclick="closeOrderModal()" aria-label="Fechar modal" class="absolute top-4 right-4 text-forest-muted hover:text-forest p-1.5 rounded-xl hover:bg-cream transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-[11px] uppercase tracking-[0.2em] text-fresh font-bold">Pedido Rápido</span>
+      <h3 class="font-display text-2xl font-bold text-forest mt-1">Mercadinho Almeida</h3>
+      <p class="text-xs text-forest-muted mt-1 mb-5">Gere seu protocolo <span class="font-mono font-semibold text-forest">MA-XXXX</span> e envie pelo WhatsApp.</p>
+
+      <form id="modalOrderForm" class="space-y-3.5" novalidate>
+        <div>
+          <label for="modalItem" class="block text-xs uppercase tracking-wider text-forest-muted font-bold mb-1">Item ou Kit *</label>
+          <select id="modalItem" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-forest text-sm focus:outline-none focus:border-fresh">
+            <option value="Cesta Hortifrúti Fresca">Cesta Hortifrúti Fresca</option>
+            <option value="Kit Café da Manhã">Kit Café da Manhã</option>
+            <option value="Arroz e Feijão Premium">Arroz e Feijão Premium</option>
+            <option value="Queijo Coalho & Manteiga">Queijo Coalho &amp; Manteiga</option>
+            <option value="Pacote Bebidas Geladas">Pacote Bebidas Geladas</option>
+            <option value="Kit Limpeza da Casa">Kit Limpeza da Casa</option>
+            <option value="Frutas Selecionadas da Estação">Frutas Selecionadas da Estação</option>
+            <option value="Pães e Bolos Fresquinhos">Pães e Bolos Fresquinhos</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-1">
+            <label for="modalQty" class="block text-xs uppercase tracking-wider text-forest-muted font-bold mb-1">Qtd. *</label>
+            <input type="number" id="modalQty" min="1" value="1" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-cream-border text-forest text-sm focus:outline-none focus:border-fresh" />
+          </div>
+          <div class="col-span-2">
+            <label for="modalName" class="block text-xs uppercase tracking-wider text-forest-muted font-bold mb-1">Seu Nome *</label>
+            <input type="text" id="modalName" required placeholder="Nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-forest text-sm focus:outline-none focus:border-fresh" />
+          </div>
+        </div>
+
+        <div>
+          <label for="modalNotes" class="block text-xs uppercase tracking-wider text-forest-muted font-bold mb-1">Observações (opcional)</label>
+          <textarea id="modalNotes" rows="2" placeholder="Ex: Retirada na loja ou entrega no bairro..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-forest text-sm focus:outline-none focus:border-fresh"></textarea>
+        </div>
+
+        <div id="modalError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+        <button type="submit" class="w-full bg-fresh hover:bg-fresh-dark text-white font-semibold py-3 rounded-full transition shadow-freshGlow cursor-pointer">
+          Confirmar e Gerar Protocolo
+        </button>
+      </form>
+
+      <!-- Resultado com Protocolo -->
+      <div id="modalResultBox" class="hidden mt-5 p-4 rounded-2xl bg-cream border border-fresh/35 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-display text-lg font-bold text-forest">Pedido Gerado!</span>
+          <span id="modalProtocolBadge" class="px-2.5 py-0.5 rounded-full bg-forest text-amber-300 font-mono text-xs font-bold"></span>
+        </div>
+        <pre id="modalFormattedSummary" class="whitespace-pre-wrap font-sans text-xs text-forest-muted bg-white p-3 rounded-xl border border-cream-border leading-relaxed"></pre>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copySummary('modalFormattedSummary', 'modalCopyFeedback')" class="px-3.5 py-2 rounded-full border border-cream-border bg-white hover:border-fresh text-forest text-xs font-semibold transition cursor-pointer">
+              Copiar Pedido
+            </button>
+            <button type="button" onclick="sendSummaryToWhatsApp('modalFormattedSummary')" class="px-3.5 py-2 rounded-full bg-fresh hover:bg-fresh-dark text-white text-xs font-semibold transition cursor-pointer">
+              Enviar pelo WhatsApp
+            </button>
+          </div>
+          <span id="modalCopyFeedback" class="text-[11px] text-fresh-dark font-bold hidden">Copiado!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+  <script>
+    const WHATSAPP_NUMBER = '5583991234567';
+    const FULL_ADDRESS = 'Rua São Luiz, Monte Castelo, Campina Grande - PB, CEP 58407-080';
+
+    // Configura links diretos do WhatsApp
+    document.querySelectorAll('.js-wa-direct').forEach(el => {
+      el.setAttribute('href', `https://wa.me/${WHATSAPP_NUMBER}`);
+    });
+
+    // Constrói link do Google Maps dinamicamente com encodeURIComponent
+    const mapsLinkBtn = document.getElementById('mapsLinkBtn');
+    if (mapsLinkBtn) {
+      mapsLinkBtn.setAttribute(
+        'href',
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(FULL_ADDRESS)}`
+      );
+    }
+
+    // Ano dinâmico no rodapé
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Filtro do catálogo em tempo real
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const catalogCards = document.querySelectorAll('.catalog-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-forest', 'text-white', 'font-semibold');
+          b.classList.add('text-forest-muted', 'font-medium');
+        });
+        btn.classList.add('bg-forest', 'text-white', 'font-semibold');
+        btn.classList.remove('text-forest-muted', 'font-medium');
+
+        const filter = btn.getAttribute('data-filter');
+        catalogCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Modal de Pedido
+    const orderModal = document.getElementById('orderModal');
+    const modalItemSelect = document.getElementById('modalItem');
+
+    function openOrderModal(itemName) {
+      if (itemName && modalItemSelect) {
+        modalItemSelect.value = itemName;
+      }
+      document.getElementById('modalError').classList.add('hidden');
+      document.getElementById('modalResultBox').classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !orderModal.classList.contains('hidden')) {
+        closeOrderModal();
+      }
+    });
+
+    // Gerador de protocolo MA-XXXX
+    document.getElementById('modalOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = modalItemSelect.value;
+      const qty = Math.max(1, parseInt(document.getElementById('modalQty').value, 10) || 1);
+      const name = document.getElementById('modalName').value.trim();
+      const notes = document.getElementById('modalNotes').value.trim();
+      const errorBox = document.getElementById('modalError');
+
+      if (name.length < 2) {
+        errorBox.textContent = 'Por favor, informe seu nome para gerar o protocolo.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+
+      const protocol = 'MA-' + Math.floor(1000 + Math.random() * 9000);
+      const summary =
+        `MERCADINHO ALMEIDA — PEDIDO\n` +
+        `Protocolo: ${protocol}\n` +
+        `Cliente: ${name}\n` +
+        `Item/Kit: ${item}\n` +
+        `Quantidade: ${qty}` +
+        (notes ? `\nObservações: ${notes}` : '');
+
+      document.getElementById('modalProtocolBadge').textContent = protocol;
+      document.getElementById('modalFormattedSummary').textContent = summary;
+      document.getElementById('modalResultBox').classList.remove('hidden');
+    });
+
+    // Copiar pedido (document.execCommand para compatibilidade com iframe)
+    function copySummary(preElementId, feedbackElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const feedback = document.getElementById(feedbackElementId);
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        feedback.textContent = 'Copiado!';
+        feedback.classList.remove('hidden');
+      } catch (err) {
+        feedback.textContent = 'Selecione o texto para copiar.';
+        feedback.classList.remove('hidden');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Enviar pelo WhatsApp
+    function sendSummaryToWhatsApp(preElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const encoded = encodeURIComponent(`Olá, Mercadinho Almeida! Segue meu pedido:\n\n${text}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Revelação suave ao rolar
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('active'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -25px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
